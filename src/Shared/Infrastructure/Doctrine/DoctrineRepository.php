@@ -33,6 +33,7 @@ abstract class DoctrineRepository implements RepositoryInterface
             ->from($entityClass, $alias);
     }
 
+    #[\Override]
     public function getIterator(): \Iterator
     {
         if (null !== $paginator = $this->paginator()) {
@@ -44,6 +45,7 @@ abstract class DoctrineRepository implements RepositoryInterface
         yield from $this->queryBuilder->getQuery()->getResult();
     }
 
+    #[\Override]
     public function count(): int
     {
         $paginator = $this->paginator() ?? new Paginator(clone $this->queryBuilder);
@@ -51,6 +53,7 @@ abstract class DoctrineRepository implements RepositoryInterface
         return count($paginator);
     }
 
+    #[\Override]
     public function paginator(): ?PaginatorInterface
     {
         if (null === $this->page || null === $this->itemsPerPage) {
@@ -70,6 +73,7 @@ abstract class DoctrineRepository implements RepositoryInterface
         return new DoctrinePaginator($paginator);
     }
 
+    #[\Override]
     public function withoutPagination(): static
     {
         $cloned = clone $this;
@@ -79,6 +83,7 @@ abstract class DoctrineRepository implements RepositoryInterface
         return $cloned;
     }
 
+    #[\Override]
     public function withPagination(int $page, int $itemsPerPage): static
     {
         Assert::positiveInteger($page);

@@ -27,6 +27,7 @@ final readonly class BookCollectionProvider implements ProviderInterface
     /**
      * @return Paginator<BookResource>|list<BookResource>
      */
+    #[\Override]
     public function provide(Operation $operation, array $uriVariables = [], array $context = []): Paginator|array
     {
         /** @var string|null $author */

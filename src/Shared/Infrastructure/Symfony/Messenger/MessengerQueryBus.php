@@ -23,9 +23,8 @@ final class MessengerQueryBus implements QueryBusInterface
      * @template T
      *
      * @param QueryInterface<T> $query
-     *
-     * @return T
      */
+    #[\Override]
     public function ask(QueryInterface $query): mixed
     {
         try {

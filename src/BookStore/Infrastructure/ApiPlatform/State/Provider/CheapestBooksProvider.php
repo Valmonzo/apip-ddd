@@ -22,6 +22,7 @@ final readonly class CheapestBooksProvider implements ProviderInterface
     /**
      * @return list<BookResource>
      */
+    #[\Override]
     public function provide(Operation $operation, array $uriVariables = [], array $context = []): array
     {
         $models = $this->queryBus->ask(new FindCheapestBooksQuery());

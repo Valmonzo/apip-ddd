@@ -34,20 +34,23 @@ final readonly class DoctrinePaginator implements PaginatorInterface
         $this->maxResults = $maxResults;
     }
 
+    #[\Override]
     public function getItemsPerPage(): int
     {
         return $this->maxResults;
     }
 
+    #[\Override]
     public function getCurrentPage(): int
     {
         if (0 >= $this->maxResults) {
             return 1;
         }
 
-        return (int) (1 + floor($this->firstResult / $this->maxResults));
+        return intdiv($this->firstResult, $this->maxResults) + 1;
     }
 
+    #[\Override]
     public function getLastPage(): int
     {
         if (0 >= $this->maxResults) {
@@ -57,16 +60,19 @@ final readonly class DoctrinePaginator implements PaginatorInterface
         return (int) (ceil($this->getTotalItems() / $this->maxResults) ?: 1);
     }
 
+    #[\Override]
     public function getTotalItems(): int
     {
         return count($this->paginator);
     }
 
+    #[\Override]
     public function count(): int
     {
         return iterator_count($this->getIterator());
     }
 
+    #[\Override]
     public function getIterator(): \Traversable
     {
         return $this->paginator->getIterator();

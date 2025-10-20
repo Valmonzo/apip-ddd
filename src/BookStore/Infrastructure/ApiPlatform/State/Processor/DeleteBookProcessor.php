@@ -13,7 +13,7 @@ use App\Shared\Application\Command\CommandBusInterface;
 use Webmozart\Assert\Assert;
 
 /**
- * @implements ProcessorInterface<null>
+ * @implements ProcessorInterface<mixed, null>
  */
 final readonly class DeleteBookProcessor implements ProcessorInterface
 {
@@ -22,6 +22,7 @@ final readonly class DeleteBookProcessor implements ProcessorInterface
     ) {
     }
 
+    #[\Override]
     public function process(mixed $data, Operation $operation, array $uriVariables = [], array $context = []): null
     {
         Assert::isInstanceOf($data, BookResource::class);

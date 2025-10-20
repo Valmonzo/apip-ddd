@@ -12,6 +12,7 @@ use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\Put;
+use ApiPlatform\OpenApi\Model\Operation;
 use App\BookStore\Application\Command\AnonymizeBooksCommand;
 use App\BookStore\Domain\Model\Book;
 use App\BookStore\Infrastructure\ApiPlatform\OpenApi\AuthorFilter;
@@ -32,24 +33,24 @@ use Symfony\Component\Validator\Constraints as Assert;
     operations: [
         // queries
         new GetCollection(
-            '/books/cheapest.{_format}',
-            openapiContext: ['summary' => 'Find cheapest Book resources.'],
+            uriTemplate: '/books/cheapest.{_format}',
+            openapi: new Operation(summary: 'Find cheapest Book resources.'),
             paginationEnabled: false,
             provider: CheapestBooksProvider::class,
         ),
 
         // commands
         new Post(
-            '/books/anonymize.{_format}',
+            uriTemplate: '/books/anonymize.{_format}',
             status: 202,
-            openapiContext: ['summary' => 'Anonymize author of every Book resources.'],
+            openapi: new Operation(summary: 'Anonymize author of every Book resources.'),
             input: AnonymizeBooksCommand::class,
             output: false,
             processor: AnonymizeBooksProcessor::class,
         ),
         new Post(
-            '/books/{id}/discount.{_format}',
-            openapiContext: ['summary' => 'Apply a discount percentage on a Book resource.'],
+            uriTemplate: '/books/{id}/discount.{_format}',
+            openapi: new Operation(summary: 'Apply a discount percentage on a Book resource.'),
             input: DiscountBookPayload::class,
             provider: BookItemProvider::class,
             processor: DiscountBookProcessor::class,

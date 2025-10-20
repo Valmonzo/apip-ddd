@@ -25,21 +25,25 @@ final class DoctrineBookRepository extends DoctrineRepository implements BookRep
         parent::__construct($em, self::ENTITY_CLASS, self::ALIAS);
     }
 
+    #[\Override]
     public function add(Book $book): void
     {
         $this->em->persist($book);
     }
 
+    #[\Override]
     public function remove(Book $book): void
     {
         $this->em->remove($book);
     }
 
+    #[\Override]
     public function ofId(BookId $id): ?Book
     {
         return $this->em->find(self::ENTITY_CLASS, $id->value);
     }
 
+    #[\Override]
     public function withAuthor(Author $author): static
     {
         return $this->filter(static function (QueryBuilder $qb) use ($author): void {
@@ -47,6 +51,7 @@ final class DoctrineBookRepository extends DoctrineRepository implements BookRep
         });
     }
 
+    #[\Override]
     public function withCheapestsFirst(): static
     {
         return $this->filter(static function (QueryBuilder $qb): void {

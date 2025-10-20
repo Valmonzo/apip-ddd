@@ -36,31 +36,37 @@ final readonly class InMemoryPaginator implements PaginatorInterface
         $this->lastPage = (int) max(1, ceil($totalItems / $itemsPerPage));
     }
 
+    #[\Override]
     public function getItemsPerPage(): int
     {
         return $this->itemsPerPage;
     }
 
+    #[\Override]
     public function getCurrentPage(): int
     {
         return $this->currentPage;
     }
 
+    #[\Override]
     public function getLastPage(): int
     {
         return $this->lastPage;
     }
 
+    #[\Override]
     public function getTotalItems(): int
     {
         return $this->totalItems;
     }
 
+    #[\Override]
     public function count(): int
     {
         return iterator_count($this->getIterator());
     }
 
+    #[\Override]
     public function getIterator(): \Traversable
     {
         if ($this->currentPage > $this->lastPage) {

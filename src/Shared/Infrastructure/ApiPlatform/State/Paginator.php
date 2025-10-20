@@ -26,26 +26,31 @@ final readonly class Paginator implements PaginatorInterface, \IteratorAggregate
     ) {
     }
 
+    #[\Override]
     public function getCurrentPage(): float
     {
         return $this->currentPage;
     }
 
+    #[\Override]
     public function getItemsPerPage(): float
     {
         return $this->itemsPerPage;
     }
 
+    #[\Override]
     public function getLastPage(): float
     {
         return $this->lastPage;
     }
 
+    #[\Override]
     public function getTotalItems(): float
     {
         return $this->totalItems;
     }
 
+    #[\Override]
     public function count(): int
     {
         return iterator_count($this->getIterator());
@@ -54,6 +59,7 @@ final readonly class Paginator implements PaginatorInterface, \IteratorAggregate
     /**
      * @return \Traversable<T>
      */
+    #[\Override]
     public function getIterator(): \Traversable
     {
         return $this->items;

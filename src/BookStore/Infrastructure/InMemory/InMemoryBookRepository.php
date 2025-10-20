@@ -15,26 +15,31 @@ use App\Shared\Infrastructure\InMemory\InMemoryRepository;
  */
 final class InMemoryBookRepository extends InMemoryRepository implements BookRepositoryInterface
 {
+    #[\Override]
     public function add(Book $book): void
     {
         $this->entities[(string) $book->id()] = $book;
     }
 
+    #[\Override]
     public function remove(Book $book): void
     {
         unset($this->entities[(string) $book->id()]);
     }
 
+    #[\Override]
     public function ofId(BookId $id): ?Book
     {
         return $this->entities[(string) $id] ?? null;
     }
 
+    #[\Override]
     public function withAuthor(Author $author): static
     {
         return $this->filter(fn (Book $book) => $book->author()->isEqualTo($author));
     }
 
+    #[\Override]
     public function withCheapestsFirst(): static
     {
         $cloned = clone $this;

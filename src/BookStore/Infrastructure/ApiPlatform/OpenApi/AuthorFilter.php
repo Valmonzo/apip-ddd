@@ -4,17 +4,18 @@ declare(strict_types=1);
 
 namespace App\BookStore\Infrastructure\ApiPlatform\OpenApi;
 
-use ApiPlatform\Api\FilterInterface;
-use Symfony\Component\PropertyInfo\Type;
+use ApiPlatform\Metadata\FilterInterface;
+use Symfony\Component\TypeInfo\TypeIdentifier;
 
 final readonly class AuthorFilter implements FilterInterface
 {
+    #[\Override]
     public function getDescription(string $resourceClass): array
     {
         return [
             'author' => [
                 'property' => 'author',
-                'type' => Type::BUILTIN_TYPE_STRING,
+                'type' => TypeIdentifier::STRING->value,
                 'required' => false,
             ],
         ];

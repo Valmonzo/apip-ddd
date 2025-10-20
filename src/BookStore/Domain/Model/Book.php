@@ -14,7 +14,7 @@ use App\BookStore\Domain\ValueObject\Price;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity]
-class Book
+final class Book
 {
     #[ORM\Embedded(columnPrefix: false)]
     private readonly BookId $id;

@@ -14,8 +14,10 @@ interface RepositoryInterface extends \IteratorAggregate, \Countable
     /**
      * @return \Iterator<T>
      */
+    #[\Override]
     public function getIterator(): \Iterator;
 
+    #[\Override]
     public function count(): int;
 
     /**

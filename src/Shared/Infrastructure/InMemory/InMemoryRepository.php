@@ -23,6 +23,7 @@ abstract class InMemoryRepository implements RepositoryInterface
     protected ?int $page = null;
     protected ?int $itemsPerPage = null;
 
+    #[\Override]
     public function getIterator(): \Iterator
     {
         if (null !== $paginator = $this->paginator()) {
@@ -34,6 +35,7 @@ abstract class InMemoryRepository implements RepositoryInterface
         yield from $this->entities;
     }
 
+    #[\Override]
     public function withPagination(int $page, int $itemsPerPage): static
     {
         Assert::positiveInteger($page);
@@ -46,6 +48,7 @@ abstract class InMemoryRepository implements RepositoryInterface
         return $cloned;
     }
 
+    #[\Override]
     public function withoutPagination(): static
     {
         $cloned = clone $this;
@@ -55,6 +58,7 @@ abstract class InMemoryRepository implements RepositoryInterface
         return $cloned;
     }
 
+    #[\Override]
     public function paginator(): ?PaginatorInterface
     {
         if (null === $this->page || null === $this->itemsPerPage) {
@@ -69,6 +73,7 @@ abstract class InMemoryRepository implements RepositoryInterface
         );
     }
 
+    #[\Override]
     public function count(): int
     {
         if (null !== $paginator = $this->paginator()) {

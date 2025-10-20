@@ -23,9 +23,8 @@ final class MessengerCommandBus implements CommandBusInterface
      * @template T
      *
      * @param CommandInterface<T> $command
-     *
-     * @return T
      */
+    #[\Override]
     public function dispatch(CommandInterface $command): mixed
     {
         try {

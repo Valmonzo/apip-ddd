@@ -22,8 +22,9 @@ final class Price
 
     public function applyDiscount(Discount $discount): static
     {
-        $amount = (int) ($this->amount - ($this->amount * $discount->percentage / 100));
+        $discountAmount = intdiv($this->amount * $discount->percentage, 100);
+        $amount = $this->amount - $discountAmount;
 
-        return new static($amount);
+        return new Price($amount);
     }
 }

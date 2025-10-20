@@ -17,7 +17,7 @@ use App\Shared\Application\Command\CommandBusInterface;
 use Webmozart\Assert\Assert;
 
 /**
- * @implements ProcessorInterface<BookResource>
+ * @implements ProcessorInterface<mixed, BookResource>
  */
 final readonly class CreateBookProcessor implements ProcessorInterface
 {
@@ -26,6 +26,7 @@ final readonly class CreateBookProcessor implements ProcessorInterface
     ) {
     }
 
+    #[\Override]
     public function process(mixed $data, Operation $operation, array $uriVariables = [], array $context = []): BookResource
     {
         Assert::isInstanceOf($data, BookResource::class);
